@@ -124,14 +124,14 @@ end;$$;
 -- Seul point d'entrée de création d'une demande de rendez-vous.
 create or replace function public.create_booking(p_service_id uuid,p_start_at timestamptz,p_customer_name text,p_customer_phone text,p_customer_email text default '')
  returns uuid language plpgsql security definer set search_path = '' as $$
-declare loc record; saved_id uuid; localtime timestamp;
+declare loc record; saved_id uuid; booking_local_time timestamp;
 begin
  select l.id,l.timezone,s.duration_minutes into loc from public.services s join public.locations l on l.id=s.location_id where s.id=p_service_id and s.active;
  if not found then raise exception 'Prestation non disponible.';end if;
  if length(trim(coalesce(p_customer_name,''))) not between 2 and 100 or length(trim(coalesce(p_customer_phone,''))) not between 6 and 30 or length(coalesce(p_customer_email,''))>200 then raise exception 'Coordonnées invalides.';end if;
  if p_start_at is null or p_start_at < now()+interval '2 hours' then raise exception 'Créneau indisponible.';end if;
- localtime := p_start_at at time zone loc.timezone;
- if not exists(select 1 from public.available_slots(p_service_id,localtime::date) where slot_start=p_start_at) then raise exception 'Créneau indisponible.';end if;
+ booking_local_time := p_start_at at time zone loc.timezone;
+ if not exists(select 1 from public.available_slots(p_service_id,booking_local_time::date) where slot_start=p_start_at) then raise exception 'Créneau indisponible.';end if;
  insert into public.bookings(location_id,service_id,start_at,end_at,customer_name,customer_phone,customer_email)
  values(loc.id,p_service_id,p_start_at,p_start_at+make_interval(mins=>loc.duration_minutes),trim(p_customer_name),trim(p_customer_phone),trim(coalesce(p_customer_email,''))) returning id into saved_id;
  return saved_id;
