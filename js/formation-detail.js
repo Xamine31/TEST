@@ -9,7 +9,7 @@ else{
   db.from('trainings').select('*').eq('id',id).eq('active',true).maybeSingle(),
   db.from('gallery').select('image_url,alt').eq('section','formation:'+id).order('sort_order')
  ]);
- if(e)throw e;if(pe)throw pe;if(!t){area.textContent='Cette formation n’est pas disponible.';}
+ if(e)throw e;if(pe)console.warn('Galerie formation indisponible',pe);if(!t){area.textContent='Cette formation n’est pas disponible.';}
  else{
   document.title=t.title+' — Bauté les trois nnn';
   document.querySelector('#formation-title').textContent=t.title;
