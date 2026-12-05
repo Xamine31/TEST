@@ -1,6 +1,4 @@
 import {db,configured,fetchLocations,fetchSettings,waLink,escapeHTML} from './db.js';
-const nav = document.querySelector('[data-nav]');
-document.querySelector('[data-menu]')?.addEventListener('click',()=> {const open=nav.classList.toggle('open'); document.querySelector('[data-menu]').setAttribute('aria-expanded',String(open));});
 for(const link of document.querySelectorAll('nav a')) if(link.getAttribute('href')===location.pathname.split('/').pop()) link.setAttribute('aria-current','page');
 async function init(){
  if(!configured){document.querySelectorAll('[data-setup]').forEach(x=>x.hidden=false);return;}
