@@ -1,4 +1,4 @@
-# V6 — Beauté Les trois · Noir, blanc & doré
+# V6 — Bauté les trois nnn · Noir, blanc & doré
 
 ## Nouveautés
 

@@ -1,12 +1,14 @@
+# Version V9 : voir `NOUVEAUTES_V9.md` avant déploiement.
+
 # Version actuelle : V5 blanc / noir / doré
 
 **Lire `README_V5.md` en priorité**. Les sections ci-dessous décrivent les fonctionnalités de base héritées de V4.
 
-# Beauté Les trois — V4 clair et sécurisé
+# Bauté les trois nnn — V4 clair et sécurisé
 
 **Commencez par `GUIDE_ADMIN_ET_PERMISSIONS.md`** pour les changements de thème, le compte administrateur, la réparation Supabase et la publication GitHub Pages.
 
-# Beauté Les trois — version 3
+# Bauté les trois nnn — version 3
 
 Site **mobile-first** noir et doré pour Oran (DZD) et Marseille (EUR), avec réservation, calendrier, WhatsApp formations, galeries et **8 véritables pages d'administration**. Hébergement : GitHub Pages (HTML/CSS/JavaScript sans compilation) ; backend : Supabase.
 
@@ -96,3 +98,7 @@ Ouvrir http://localhost:8000 (modules JS nécessitant HTTP). La connexion Supaba
 Si la migration V3 a déjà été lancée en partie, utilisez **supabase/MIGRATION_v2_vers_v3.sql**, corrigée pour être réexécutable. Elle conserve les tables, les prestations, les formations et les réservations existantes. Ne lancez pas `schema.sql` sur une base déjà créée.
 
 **Attention** : cette migration n'est pas un outil de réparation pour des tables préexistantes avec des colonnes différentes. En cas d'autre erreur, copiez le message SQL exact.
+
+
+## Version 8 — Photos
+Consulter [NOUVEAUTES_V8.md](NOUVEAUTES_V8.md) et exécuter la migration `supabase/MIGRATION_V8_PHOTOS_FORMULAIRES.sql`.

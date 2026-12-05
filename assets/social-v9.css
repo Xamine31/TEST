@@ -1,0 +1,6 @@
+/* Réseaux sociaux — V9 */
+.social-links{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1rem}
+.social-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.7rem 1rem;border:1px solid #bd975d;border-radius:999px;background:#fff;color:#241e16;font-weight:650;text-decoration:none;transition:background .2s,transform .2s,color .2s}
+.social-link:hover,.social-link:focus-visible{background:#1b1916;color:#e8c792;transform:translateY(-2px)}
+@media(max-width:480px){.social-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.social-link{font-size:.9rem;padding:.7rem .45rem}}
+@media(prefers-reduced-motion:reduce){.social-link{transition:none}.social-link:hover{transform:none}}

@@ -6,7 +6,7 @@ if(configured){
    db.from('site_content').select('key,value')
   ]);
   if(images.error)throw images.error;if(texts.error)throw texts.error;
-  const hero=(images.data||[]).filter(g=>g.section==='hero').at(-1);if(hero){const el=document.querySelector('[data-hero-photo]');if(el){el.src=hero.image_url;el.alt=hero.alt||'Beauté Les trois';}}
+  const hero=(images.data||[]).filter(g=>g.section==='hero').at(-1);if(hero){const el=document.querySelector('[data-hero-photo]');if(el){el.src=hero.image_url;el.alt=hero.alt||'Bauté les trois nnn';}}
   const txt=Object.fromEntries((texts.data||[]).map(x=>[x.key,x.value]));
   for(const el of document.querySelectorAll('[data-content-key]')){const value=txt[el.dataset.contentKey];if(value)el.textContent=value;}
   for(const section of ['accueil','oran','marseille','formations']){

@@ -11,7 +11,7 @@ else{
  ]);
  if(e)throw e;if(pe)throw pe;if(!t){area.textContent='Cette formation n’est pas disponible.';}
  else{
-  document.title=t.title+' — Beauté Les trois';
+  document.title=t.title+' — Bauté les trois nnn';
   document.querySelector('#formation-title').textContent=t.title;
   document.querySelector('#formation-subtitle').textContent=t.category+' · '+t.place_label;
   area.innerHTML=`<article class="panel"><span class="eyebrow">Programme détaillé</span><h2>${escapeHTML(t.title)}</h2><p class="training-description">${escapeHTML(t.description||'Contactez notre équipe pour le programme détaillé.')}</p></article><aside class="panel training-aside"><h3>Informations pratiques</h3><p><strong>Catégorie :</strong> ${escapeHTML(t.category)}</p><p><strong>Durée :</strong> ${escapeHTML(t.duration_label)}</p><p><strong>Lieu :</strong> ${escapeHTML(t.place_label)}</p><p><strong>Tarif :</strong> ${escapeHTML(t.price_label)}</p><a class="btn" href="#demande">Contacter l'école ↗</a></aside>`;

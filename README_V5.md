@@ -1,4 +1,4 @@
-# Beauté Les trois — V5 | Noir, blanc & doré
+# Bauté les trois nnn — V5 | Noir, blanc & doré
 
 Cette archive est une évolution **visuelle** de la V4, avec des animations progressives, tout en conservant les fonctionnalités GitHub Pages et Supabase.
 

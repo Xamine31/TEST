@@ -1,4 +1,4 @@
--- Beauté Les trois / NNN – schéma Supabase (à exécuter dans SQL Editor).
+-- Bauté les trois nnn / NNN – schéma Supabase (à exécuter dans SQL Editor).
 -- Utilisez un projet Supabase vierge. Ne lancez pas ce script sur des tables existantes portant les mêmes noms.
 create extension if not exists btree_gist;
 
@@ -21,6 +21,13 @@ create table public.site_settings (
  contact_email text not null default '',
  whatsapp_training text not null default '',
  facebook_url text not null default 'https://www.facebook.com/share/1edF5raJ36/',
+ instagram_url text not null default '',
+ tiktok_url text not null default '',
+ youtube_url text not null default '',
+ snapchat_url text not null default '',
+ pinterest_url text not null default '',
+ linkedin_url text not null default '',
+ other_social_url text not null default '',
  contact_intro text not null default 'Une question ? Contactez notre équipe.'
 );
 create table public.services (

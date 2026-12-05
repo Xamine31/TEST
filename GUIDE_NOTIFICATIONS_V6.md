@@ -19,7 +19,7 @@ Un plan gratuit est annoncé à **100 e-mails par jour**, avec un plafond mensue
 2. Dans Supabase → **Edge Functions**, déployez le dossier `supabase/functions/booking-notifications`. Avec le CLI installé : `supabase functions deploy booking-notifications --no-verify-jwt` (voir remarque de sécurité ci-dessous). Ne mettez **jamais** les clés Resend dans le dépôt GitHub.
 3. Dans les secrets de la fonction (Supabase Dashboard → Edge Functions → Secrets), renseignez :
    - `RESEND_API_KEY` : clé secrète du fournisseur ;
-   - `NOTIFY_FROM` : `Beauté Les trois <reservations@votre-domaine.fr>` ;
+   - `NOTIFY_FROM` : `Bauté les trois nnn <reservations@votre-domaine.fr>` ;
    - `BOOKING_WEBHOOK_SECRET` : une chaîne aléatoire **longue**, de 32 caractères minimum ;
    - `SALON_EMAIL_ORAN` : e-mail du salon Oran ;
    - `SALON_EMAIL_MARSEILLE` : e-mail du salon Marseille.

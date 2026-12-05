@@ -1,4 +1,4 @@
--- Beauté Les trois — V4: réparation permissions sans supprimer de données.
+-- Bauté les trois nnn — V4: réparation permissions sans supprimer de données.
 -- À lancer APRÈS schema.sql et MIGRATION_v2_vers_v3.sql (si appliquée).
 -- Ne crée PAS de compte admin automatiquement.
 begin;
