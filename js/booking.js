@@ -6,6 +6,8 @@ let locationRecord=null, services=[],selectedDay='', selectedSlot='', monthBase=
 const pad=n=>String(n).padStart(2,'0');
 const ymd=(y,m,d)=>`${y}-${pad(m)}-${pad(d)}`;
 const localToday=()=> { const parts=new Intl.DateTimeFormat('en-GB',{timeZone:slug==='oran'?'Africa/Algiers':'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const v=Object.fromEntries(parts.map(p=>[p.type,p.value]));return `${v.year}-${v.month}-${v.day}`; };
+const isSupplement=s=>s.description?.includes("Supplément uniquement");
+const servicePrice=(s,c)=> (isSupplement(s)?"+ ":s.description?.includes("À partir de.")?"À partir de ":"")+money(s.price,c);
 const selectedService=()=>services.find(s=>s.id===serviceEl.value);
 function renderCalendar(){
  const year=monthBase.getFullYear(),m=monthBase.getMonth(); monthEl.textContent=new Intl.DateTimeFormat('fr-FR',{month:'long',year:'numeric'}).format(monthBase);
@@ -27,8 +29,9 @@ async function init(){if(!configured){message(statusEl,'Mode aperçu : configure
  const {data,error}=await db.from('services').select('*').eq('location_id',loc.id).eq('active',true).order('sort_order').order('name');if(error)throw error;services=data||[];
  serviceEl.innerHTML='<option value="">Sélectionnez une prestation</option>';
  const list=document.querySelector('#service-cards');list.innerHTML='';
- for(const s of services){const op=document.createElement('option');op.value=s.id;op.textContent=`${s.name} — ${money(s.price,loc.currency)} · ${s.duration_minutes} min`;serviceEl.append(op);
- const card=document.createElement('article');card.className='service-card';card.innerHTML=`<div class="service-icon">✦</div><h3>${escapeHTML(s.name)}</h3><p>${escapeHTML(s.description||'Soin professionnel réalisé avec attention.')}</p><div class="service-meta"><strong>${money(s.price,loc.currency)}</strong><span>${s.duration_minutes} min</span></div>`;const btn=document.createElement('button');btn.className='btn small outline';btn.textContent='Réserver';btn.addEventListener('click',()=>{serviceEl.value=s.id;serviceEl.dispatchEvent(new Event('change'));document.querySelector('#booking').scrollIntoView({behavior:'smooth'});});card.append(btn);list.append(card);}
+ const notice=document.createElement("p");notice.className="muted";notice.textContent=slug==="oran"?"Tarifs indicatifs en DZD et durées estimées, à confirmer auprès du salon.":"Durées indicatives. Les suppléments sont à demander au salon.";list.before(notice);
+ for(const s of services){const op=document.createElement('option');op.value=s.id;op.textContent=`${s.name} — ${servicePrice(s,loc.currency)} · ${s.duration_minutes} min`;if(!isSupplement(s))serviceEl.append(op);
+ const card=document.createElement('article');card.className='service-card';card.innerHTML=`<div class="service-icon">✦</div><h3>${escapeHTML(s.name)}</h3><p>${escapeHTML(s.description||'Soin professionnel réalisé avec attention.')}</p><div class="service-meta"><strong>${servicePrice(s,loc.currency)}</strong><span>${s.duration_minutes} min</span></div>`;const btn=document.createElement('button');btn.className='btn small outline';btn.textContent='Réserver';btn.addEventListener('click',()=>{serviceEl.value=s.id;serviceEl.dispatchEvent(new Event('change'));document.querySelector('#booking').scrollIntoView({behavior:'smooth'});});if(!isSupplement(s))card.append(btn);list.append(card);}
  if(!services.length)list.innerHTML='<p class="muted">Les prestations seront bientôt affichées.</p>';
  renderCalendar();serviceEl.addEventListener('change',()=>{selectedSlot='';document.querySelector('#selected-slot').textContent='Choisissez un horaire';if(selectedDay)selectDay(selectedDay);else slotsEl.textContent='Sélectionnez une date dans le calendrier.';});
  document.querySelector('#prev-month').addEventListener('click',()=>{monthBase.setMonth(monthBase.getMonth()-1);renderCalendar();});document.querySelector('#next-month').addEventListener('click',()=>{monthBase.setMonth(monthBase.getMonth()+1);renderCalendar();});

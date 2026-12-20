@@ -13,8 +13,8 @@ else{
  else{
   document.title=t.title+' — Bauté les trois nnn';
   document.querySelector('#formation-title').textContent=t.title;
-  document.querySelector('#formation-subtitle').textContent=t.category+' · '+t.place_label;
-  area.innerHTML=`<article class="panel"><span class="eyebrow">Programme détaillé</span><h2>${escapeHTML(t.title)}</h2><p class="training-description">${escapeHTML(t.description||'Contactez notre équipe pour le programme détaillé.')}</p></article><aside class="panel training-aside"><h3>Informations pratiques</h3><p><strong>Catégorie :</strong> ${escapeHTML(t.category)}</p><p><strong>Durée :</strong> ${escapeHTML(t.duration_label)}</p><p><strong>Lieu :</strong> ${escapeHTML(t.place_label)}</p><p><strong>Tarif :</strong> ${escapeHTML(t.price_label)}</p><a class="btn" href="#demande">Contacter l'école ↗</a></aside>`;
+  document.querySelector('#formation-subtitle').textContent=t.category+' · Oran, Algérie – exclusivement';
+  area.innerHTML=`<article class="panel"><span class="eyebrow">Programme détaillé</span><h2>${escapeHTML(t.title)}</h2><p class="training-description">${escapeHTML(t.description||'Contactez notre équipe pour le programme détaillé.')}</p></article><aside class="panel training-aside"><h3>Informations pratiques</h3><p><strong>Catégorie :</strong> ${escapeHTML(t.category)}</p><p><strong>Durée :</strong> ${escapeHTML(t.duration_label)}</p><p><strong>Lieu :</strong> ${'Oran, Algérie – exclusivement'}</p><p><strong>Tarif :</strong> ${escapeHTML(t.price_label)}</p><a class="btn" href="#demande">Contacter l'école ↗</a></aside>`;
   const list=document.querySelector('#training-photo-list');if(!(photos||[]).length){list.innerHTML='<p class="muted">Les photos de cette formation seront bientôt disponibles.</p>';}
   for(const p of photos||[]){const fig=document.createElement('figure');fig.className='gallery-tile';const img=document.createElement('img');img.src=p.image_url;img.alt=p.alt||t.title;img.loading='lazy';fig.append(img);list.append(fig);}
  }

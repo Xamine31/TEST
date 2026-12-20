@@ -1,0 +1,3 @@
+# V11
+Exécuter supabase/MIGRATION_V11_PRESTATIONS.sql après les migrations V10. Conserver js/config.js.
+37 lignes tarifées par salon, soit 74 insertions au maximum. Les intitulés déjà présents ne sont pas écrasés; les anciennes prestations restent intactes. Soins capillaires et Les cils sont des rubriques sans prix et non des prestations autonomes. Les suppléments ne sont pas réservables seuls. Les prix DZD et toutes les durées sont des estimations non validées. Les durées influencent les créneaux: les vérifier dans l’administration avant publication. Les formations existantes et nouvelles sont indiquées à Oran uniquement.

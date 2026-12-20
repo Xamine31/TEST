@@ -9,7 +9,7 @@ async function renderTrainings(){
   if(error)throw error;
   catalog.replaceChildren();
   if(!data?.length){catalog.innerHTML='<p class="muted">Aucune formation publiée pour le moment. Dans l’administration, vérifiez que les formations sont activées.</p>';return;}
-  for(const t of data){const c=document.createElement('article');c.className='feature-card';c.innerHTML=`<span class="eyebrow">${escapeHTML(t.category||'Formation')}</span><h3>${escapeHTML(t.title)}</h3><p>${escapeHTML(t.description||'')}</p><p class="muted">${escapeHTML(t.duration_label||'À préciser')} · ${escapeHTML(t.price_label||'Sur demande')} · ${escapeHTML(t.place_label||'À confirmer')}</p><a class="btn outline" href="formation-detail.html?id=${encodeURIComponent(t.id)}">Voir la formation ↗</a>`;catalog.append(c);}
+  for(const t of data){const c=document.createElement('article');c.className='feature-card';c.innerHTML=`<span class="eyebrow">${escapeHTML(t.category||'Formation')}</span><h3>${escapeHTML(t.title)}</h3><p>${escapeHTML(t.description||'')}</p><p class="muted">${escapeHTML(t.duration_label||'À préciser')} · ${escapeHTML(t.price_label||'Sur demande')} · ${'Oran, Algérie – exclusivement'}</p><a class="btn outline" href="formation-detail.html?id=${encodeURIComponent(t.id)}">Voir la formation ↗</a>`;catalog.append(c);}
  }catch(err){console.error('Erreur chargement des formations',err);catalog.innerHTML='<div class="notice error" role="alert">Impossible de charger les formations. Vérifiez les permissions de lecture de la table trainings dans Supabase. <small>Code : '+escapeHTML(err.code||'connexion')+'</small></div>';}
 }
 async function renderPublicMedia(){
