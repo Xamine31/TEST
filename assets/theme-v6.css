@@ -34,3 +34,18 @@
   .header .menu { min-width: 94px; font-size: 13px; }
   .header .nav { left: 0; right: 0; }
 }
+
+/* V12 : toutes les photos en grille verticale sur mobile, sans carrousel. */
+@media (max-width: 800px) {
+  .gallery-section .public-gallery, .public-gallery#training-photo-list {
+    display: grid; grid-auto-flow: row; grid-auto-columns: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto; overflow: visible; scroll-snap-type: none;
+    width: 100%; min-width: 0; max-height: none; height: auto; gap: 12px;
+  }
+  .public-gallery .gallery-tile { min-width: 0; width: auto; opacity: 1 !important; transform: none !important; }
+  .gallery-section .gallery-tile img, .public-gallery#training-photo-list .gallery-tile img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+}
+@media (max-width: 390px) {
+  .gallery-section .public-gallery, .public-gallery#training-photo-list { grid-template-columns: minmax(0, 1fr); }
+}
